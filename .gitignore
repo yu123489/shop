@@ -10,6 +10,9 @@ target/
 *.iml
 *.ipr
 
+### 本地数据库配置（含个人密码，不提交） ###
+db.properties
+
 
 ### Eclipse ###
 .apt_generated

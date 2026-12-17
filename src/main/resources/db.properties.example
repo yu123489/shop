@@ -1,0 +1,5 @@
+# 复制本文件为 db.properties，再填写你自己电脑上的 MySQL 密码
+# db.properties 已被 .gitignore 忽略，不会提交到仓库
+url=jdbc:mysql://localhost:3306/shop?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+username=root
+password=你的MySQL密码

@@ -4,8 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- 改成你自己的 -->
-    <groupId>com.example</groupId>
+    <groupId>com.shop</groupId>
     <artifactId>shop</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>war</packaging>
@@ -66,6 +65,13 @@
             <artifactId>slf4j-api</artifactId>
             <version>2.0.9</version>
         </dependency>
+        <!-- slf4j 日志实现，没有它控制台会一直刷 No providers were found 警告 -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.9</version>
+            <scope>runtime</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -86,7 +92,8 @@
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.3.2</version>
                 <configuration>
-                    <webappDirectory>src/main/webapp</webappDirectory>
+                    <!-- 项目不使用 web.xml，全部用 Servlet 注解，没有 web.xml 也能正常打包 -->
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
                 </configuration>
             </plugin>
         </plugins>
