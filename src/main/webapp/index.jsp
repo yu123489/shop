@@ -14,6 +14,8 @@
 <a href="statistics.jsp">管理员统计看板</a>
 <br>
 <a href="logout">退出登录</a>
+<a href="order?action=list">我的订单</a>
+
 <%}%>
 </body>
 </html>

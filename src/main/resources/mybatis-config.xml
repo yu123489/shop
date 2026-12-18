@@ -29,8 +29,12 @@
         </environment>
     </environments>
 
+
     <mappers>
         <mapper resource="mapper/UserMapper.xml"/>
+        <mapper resource="mapper/OrderMapper.xml"/>
+        <mapper resource="mapper/OrderItemMapper.xml"/>
     </mappers>
+
 
 </configuration>

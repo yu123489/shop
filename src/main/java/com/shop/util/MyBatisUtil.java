@@ -11,6 +11,10 @@ import java.io.InputStream;
 public class MyBatisUtil {
     private static SqlSessionFactory factory;
 
+    public static SqlSession getSqlSession(boolean autoCommit) {
+        return factory.openSession(autoCommit);
+    }
+
     static {
         try {
             InputStream is = Resources.getResourceAsStream("mybatis-config.xml");
