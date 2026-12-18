@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.dao.StatisticsMapper">
+
+    <select id="selectOrderCountByStatus" resultType="map">
+        select case status
+                   when 'unpaid'  then '未支付'
+                   when 'paid'    then '已支付'
+                   when 'shipped' then '已发货'
+                   when 'done'    then '已完成'
+                   when 'cancel'  then '已取消'
+                   else status end as name,
+               count(*) as cnt
+        from t_order
+        group by status
+    </select>
+
+    <select id="selectProductSales" resultType="map">
+        select p.name as name, sum(oi.quantity) as total
+        from t_order_item oi
+                 join t_product p on oi.product_id = p.id
+                 join t_order   o on oi.order_id = o.id
+        where o.status != 'cancel'
+        group by p.id, p.name
+        order by total desc
+            limit 10
+    </select>
+</mapper>
