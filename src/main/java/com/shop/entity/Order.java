@@ -22,6 +22,28 @@ public class Order implements Serializable {
     public BigDecimal getTotalAmount() { return totalAmount; }
     public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
     public String getStatus() { return status; }
+
+    /** 状态中文名，页面直接显示 */
+    public String getStatusText() {
+        if (status == null) {
+            return "";
+        }
+        switch (status) {
+            case "unpaid":  return "未支付";
+            case "paid":    return "已支付";
+            case "shipped": return "已发货";
+            case "done":    return "已完成";
+            case "cancel":  return "已取消";
+            default:        return status;
+        }
+    }
+
+    /** 状态对应的样式类名，配合 css 的 badge-xxx */
+    public String getStatusClass() {
+        return status == null ? "" : "badge-" + status;
+    }
+
+
     public void setStatus(String status) { this.status = status; }
     public String getCreateTime() { return createTime; }
     public void setCreateTime(String createTime) { this.createTime = createTime; }

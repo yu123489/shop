@@ -17,8 +17,9 @@
         <div class="card">
             <p>订单号：${order.orderNo}</p>
             <p>总金额：￥${order.totalAmount}</p>
-            <p>状态：${order.status}</p>
+            <p>状态：<span class="badge ${order.statusClass}">${order.statusText}</span></p>
             <p>下单时间：${order.createTime}</p>
+
         </div>
 
         <table class="table">
@@ -31,6 +32,11 @@
                     <td>￥${item.price * item.quantity}</td>
                 </tr>
             </c:forEach>
+            <tr>
+                <td colspan="3" style="text-align:right"><strong>合计</strong></td>
+                <td><strong>￥${order.totalAmount}</strong></td>
+            </tr>
+
         </table>
     </div>
 </div>
