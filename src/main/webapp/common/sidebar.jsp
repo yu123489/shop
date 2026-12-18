@@ -13,7 +13,8 @@
     <a href="${pageContext.request.contextPath}/order?action=list"
        class="<%= "order".equals(activeMenu) ? "active" : "" %>">我的订单</a>
     <a href="${pageContext.request.contextPath}/product"
-       class="<%= "product".equals(activeMenu) ? "active" : "" %>">商品管理</a>
+       class="<%= "product".equals(activeMenu) ? "active" : "" %>"><%= isAdmin ? "商品管理" : "商品浏览" %></a>
+
     <a href="${pageContext.request.contextPath}/category"
        class="<%= "category".equals(activeMenu) ? "active" : "" %>">分类管理</a>
     <% if (isAdmin) { %>
