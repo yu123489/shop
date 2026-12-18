@@ -5,4 +5,10 @@
     <select id="selectByUsername" resultType="com.shop.entity.User">
         select id,username,password,role from t_user where username = #{username}
     </select>
+    <insert id="insert" parameterType="com.shop.entity.User"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into t_user(username, password, role)
+        values(#{username}, #{password}, #{role})
+    </insert>
+
 </mapper>

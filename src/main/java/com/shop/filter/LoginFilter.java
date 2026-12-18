@@ -18,7 +18,10 @@ import java.util.Set;
 public class LoginFilter implements Filter {
 
     /** 不需要登录即可访问的路径 */
-    private static final Set<String> ALLOW_PATHS = Set.of("/login.jsp", "/login", "/logout");
+    private static final Set<String> ALLOW_PATHS = Set.of(
+            "/login.jsp", "/login", "/logout",
+            "/register.jsp", "/register");
+
 
     /** 仅管理员可访问的路径，按前缀匹配，可覆盖其子路径，例如 /product/add */
     private static final Set<String> ADMIN_PATHS = Set.of("/statistics.jsp", "/product", "/category");

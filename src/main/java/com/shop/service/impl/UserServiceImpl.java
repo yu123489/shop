@@ -25,4 +25,38 @@ public class UserServiceImpl implements UserService {
             if (session != null) session.close();
         }
     }
+
+    @Override
+    public String register(User user) {
+        if (user == null || user.getUsername() == null || user.getPassword() == null) {
+            return "用户名和密码不能为空";
+        }
+        String username = user.getUsername().trim();
+        if (username.isEmpty()) {
+            return "用户名不能为空";
+        }
+
+        SqlSession session = null;
+        try {
+            session = MyBatisUtil.getSqlSession();
+            UserMapper mapper = session.getMapper(UserMapper.class);
+
+            // 1) 查重：用户名唯一
+            if (mapper.selectByUsername(username) != null) {
+                return "用户名已存在，请换一个";
+            }
+
+            // 2) 插入：角色强制为 user，防止有人伪造 role 提权
+            user.setUsername(username);
+            user.setRole("user");
+            int rows = mapper.insert(user);
+            return rows > 0 ? null : "注册失败，请稍后重试";
+        } finally {
+            if (session != null) session.close();
+        }
+    }
+
 }
+
+
+
