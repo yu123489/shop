@@ -315,3 +315,10 @@ table.table .empty { color: rgba(255, 255, 255, .65); }
 .content select option { color: #333; }
 
 .content h4 { color: #fff; margin: 0 0 12px; }
+
+
+.btn-danger {
+    background: linear-gradient(180deg, #ff8f8f, #e74c3c);
+    box-shadow: 0 6px 14px rgba(231, 76, 60, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.btn-danger:hover { background: linear-gradient(180deg, #ffa3a3, #d94436); color: #fff; text-decoration: none; }

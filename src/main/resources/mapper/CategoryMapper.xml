@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.dao.CategoryMapper">
+
+    <select id="selectAll" resultType="com.shop.entity.Category">
+        select id, name, sort_order, create_time
+        from t_category
+        order by sort_order asc, id asc
+    </select>
+
+    <select id="selectById" resultType="com.shop.entity.Category">
+        select id, name, sort_order, create_time
+        from t_category
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.shop.entity.Category"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into t_category(name, sort_order) values(#{name}, #{sortOrder})
+    </insert>
+
+    <update id="update" parameterType="com.shop.entity.Category">
+        update t_category
+        set name = #{name}, sort_order = #{sortOrder}
+        where id = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from t_category where id = #{id}
+    </delete>
+
+    <select id="countProducts" resultType="int">
+        select count(*) from t_product where category_id = #{categoryId}
+    </select>
+</mapper>

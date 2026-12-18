@@ -35,6 +35,7 @@
         <mapper resource="mapper/OrderMapper.xml"/>
         <mapper resource="mapper/OrderItemMapper.xml"/>
         <mapper resource="mapper/StatisticsMapper.xml"/>
+        <mapper resource="mapper/CategoryMapper.xml"/>
 
     </mappers>
 
