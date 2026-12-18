@@ -11,7 +11,9 @@
 %>
 欢迎：<%=u.getUsername() %>，身份：<%=u.getRole() %>
 <br>
-<a href="statistics.jsp">管理员统计看板</a>
+<% if("admin".equals(u.getRole())){ %>
+<a href="statistics.jsp">管理员统计看板</a><br>
+<% } %>
 <br>
 <a href="logout">退出登录</a>
 <a href="order?action=list">我的订单</a>

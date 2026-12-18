@@ -81,6 +81,22 @@ CREATE TABLE t_order_item (
     CONSTRAINT fk_item_product FOREIGN KEY (product_id) REFERENCES t_product (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单明细表';
 
+-- ------------------------------------------------------------
+-- 6. 购物车表
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS t_cart;
+CREATE TABLE t_cart (
+                        id          INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+                        user_id     INT NOT NULL COMMENT '用户 id',
+                        product_id  INT NOT NULL COMMENT '商品 id',
+                        quantity    INT NOT NULL DEFAULT 1 COMMENT '数量',
+                        create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '加入时间',
+                        UNIQUE KEY uk_user_product (user_id, product_id),
+                        CONSTRAINT fk_cart_user    FOREIGN KEY (user_id)    REFERENCES t_user (id),
+                        CONSTRAINT fk_cart_product FOREIGN KEY (product_id) REFERENCES t_product (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='购物车表';
+
+
 -- ============================================================
 -- 初始化测试数据
 -- ============================================================
