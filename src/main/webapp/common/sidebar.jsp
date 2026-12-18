@@ -12,6 +12,9 @@
        class="<%= "index".equals(activeMenu) ? "active" : "" %>">首页</a>
     <a href="${pageContext.request.contextPath}/order?action=list"
        class="<%= "order".equals(activeMenu) ? "active" : "" %>">我的订单</a>
+    <a href="${pageContext.request.contextPath}/cart?action=list"
+       class="<%= "cart".equals(activeMenu) ? "active" : "" %>">我的购物车</a>
+
     <a href="${pageContext.request.contextPath}/product"
        class="<%= "product".equals(activeMenu) ? "active" : "" %>"><%= isAdmin ? "商品管理" : "商品浏览" %></a>
 

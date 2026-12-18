@@ -47,8 +47,12 @@ public class OrderServlet extends HttpServlet {
             case "updateStatus":
                 updateStatus(request, response);
                 break;
+            case "checkout":
+                checkout(request, response);
+                break;
             default:
                 list(request, response);
+
         }
     }
 
@@ -91,6 +95,14 @@ public class OrderServlet extends HttpServlet {
                 + URLEncoder.encode(ok ? "下单成功" : "下单失败，库存不足", StandardCharsets.UTF_8));
 
     }
+    /** 购物车结算下单 */
+    private void checkout(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        User loginUser = getLoginUser(request);
+        String error = orderService.createOrderFromCart(loginUser.getId());
+        response.sendRedirect(request.getContextPath() + "/order?action=list&msg="
+                + URLEncoder.encode(error == null ? "下单成功" : error, StandardCharsets.UTF_8));
+    }
+
 
     /** 修改订单状态：仅管理员可操作 */
     private void updateStatus(HttpServletRequest request, HttpServletResponse response) throws IOException {

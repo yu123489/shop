@@ -76,6 +76,12 @@
         合计金额：<strong><fmt:formatNumber value="${totalAmount}" pattern="0.00"/></strong> 元
     </p>
 
+    <form action="${pageContext.request.contextPath}/order" method="post">
+        <input type="hidden" name="action" value="checkout">
+        <button type="submit">结算下单</button>
+    </form>
+
+
     <p>
         共 ${total} 条，第 ${page}/${totalPages == 0 ? 1 : totalPages} 页
         <c:if test="${page > 1}">

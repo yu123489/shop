@@ -66,4 +66,25 @@
           and user_id = #{userId}
     </delete>
 
+    <select id="selectByUser" resultType="com.shop.entity.Cart">
+        select c.id, c.user_id, c.product_id, c.quantity, c.create_time,
+               p.name as productName,
+               p.price,
+               p.stock,
+               p.image_url as imageUrl,
+               p.status as productStatus,
+               (p.price * c.quantity) as subtotal,
+               u.username
+        from t_cart c
+                 left join t_product p on c.product_id = p.id
+                 left join t_user u on c.user_id = u.id
+        where c.user_id = #{userId}
+        order by c.create_time desc, c.id desc
+    </select>
+
+    <delete id="deleteByUser">
+        delete from t_cart
+        where user_id = #{userId}
+    </delete>
+
 </mapper>

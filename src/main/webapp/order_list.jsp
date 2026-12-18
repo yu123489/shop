@@ -17,22 +17,6 @@
             <p class="msg">${param.msg}</p>
         </c:if>
 
-        <div class="card">
-            <%-- 临时下单入口，等队友的购物车做好后改成从购物车提交 --%>
-            <form action="order" method="post">
-                <input type="hidden" name="action" value="add">
-                <div class="form-row">
-                    <label>商品 id</label>
-                    <input type="number" name="productId" value="1" required>
-                </div>
-                <div class="form-row">
-                    <label>数量</label>
-                    <input type="number" name="quantity" value="1" min="1" required>
-                </div>
-                <button type="submit" class="btn">立即下单</button>
-            </form>
-        </div>
-
 
         <table class="table">
             <tr>

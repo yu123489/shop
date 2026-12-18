@@ -38,4 +38,11 @@ public interface CartMapper {
     // 删除条目
     int deleteByIdAndUser(@Param("id") Integer id,
                           @Param("userId") Integer userId);
+
+    // 不分页查询某用户全部购物车条目（结算用）
+    List<Cart> selectByUser(@Param("userId") Integer userId);
+
+    // 清空某用户购物车（下单成功后调用）
+    int deleteByUser(@Param("userId") Integer userId);
+
 }

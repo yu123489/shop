@@ -23,4 +23,7 @@ public interface OrderService {
 
     // 修改订单状态
     boolean updateStatus(Integer orderId, String status);
+
+    String createOrderFromCart(Integer userId);
+
 }
