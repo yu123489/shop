@@ -29,10 +29,8 @@
         </environment>
     </environments>
 
-    <!-- 注意：resource 必须写具体的 xml 文件，不能写目录。
-         以后写了 mapper 再按下面格式添加，例如：
     <mappers>
         <mapper resource="mapper/UserMapper.xml"/>
     </mappers>
-    -->
+
 </configuration>
