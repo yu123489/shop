@@ -9,6 +9,10 @@ import org.apache.ibatis.session.SqlSession;
 public class UserServiceImpl implements UserService {
     @Override
     public User login(String username, String password) {
+        // 参数为空直接返回，避免空指针
+        if (username == null || password == null) {
+            return null;
+        }
         SqlSession session = null;
         try {
             session = MyBatisUtil.getSqlSession();
