@@ -1,23 +1,21 @@
-<%@ page import="com.shop.entity.User" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
     <title>首页</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
 </head>
 <body>
-<%
-    User u = (User) session.getAttribute("loginUser");
-    if(u != null){
-%>
-欢迎：<%=u.getUsername() %>，身份：<%=u.getRole() %>
-<br>
-<% if("admin".equals(u.getRole())){ %>
-<a href="statistics.jsp">管理员统计看板</a><br>
-<% } %>
-<br>
-<a href="logout">退出登录</a>
-<a href="order?action=list">我的订单</a>
-
-<%}%>
+<% request.setAttribute("activeMenu", "index"); %>
+<%@ include file="common/header.jsp" %>
+<div class="layout">
+    <%@ include file="common/sidebar.jsp" %>
+    <div class="content">
+        <div class="card">
+            <h3>欢迎，${sessionScope.loginUser.username}</h3>
+            <p>当前身份：${sessionScope.loginUser.role}</p>
+            <p>从左侧菜单进入各功能模块。</p>
+        </div>
+    </div>
+</div>
 </body>
 </html>
