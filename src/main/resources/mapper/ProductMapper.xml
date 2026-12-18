@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.dao.ProductMapper">
+
+    <!-- 分页 + 分类筛选 + 关键词搜索 -->
+    <select id="selectPage" resultType="com.shop.entity.Product">
+        select p.id, p.category_id, p.name, p.price, p.stock,
+        p.image_url, p.description, p.status, p.create_time,
+        c.name as categoryName
+        from t_product p
+        left join t_category c on p.category_id = c.id
+        <where>
+            <if test="categoryId != null">
+                and p.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and p.name like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+        order by p.id desc
+        limit #{offset}, #{pageSize}
+    </select>
+
+    <select id="count" resultType="int">
+        select count(*)
+        from t_product p
+        <where>
+            <if test="categoryId != null">
+                and p.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                and p.name like concat('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectById" resultType="com.shop.entity.Product">
+        select p.id, p.category_id, p.name, p.price, p.stock,
+               p.image_url, p.description, p.status, p.create_time,
+               c.name as categoryName
+        from t_product p
+                 left join t_category c on p.category_id = c.id
+        where p.id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.shop.entity.Product"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into t_product(category_id, name, price, stock, image_url, description, status)
+        values(#{categoryId}, #{name}, #{price}, #{stock}, #{imageUrl}, #{description}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.shop.entity.Product">
+        update t_product
+        set category_id = #{categoryId},
+            name = #{name},
+            price = #{price},
+            stock = #{stock},
+            image_url = #{imageUrl},
+            description = #{description},
+            status = #{status}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from t_product where id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        update t_product set status = #{status} where id = #{id}
+    </update>
+
+    <!-- 删除商品前检查是否产生订单明细 -->
+    <select id="countOrderItemByProductId" resultType="int">
+        select count(*) from t_order_item where product_id = #{id}
+    </select>
+
+    <!-- 校验分类是否存在 -->
+    <select id="countCategoryById" resultType="int">
+        select count(*) from t_category where id = #{categoryId}
+    </select>
+
+    <!-- 供购物车/订单查询上架商品 -->
+    <select id="selectAllOnSale" resultType="com.shop.entity.Product">
+        select p.id, p.category_id, p.name, p.price, p.stock,
+               p.image_url, p.description, p.status, p.create_time,
+               c.name as categoryName
+        from t_product p
+                 left join t_category c on p.category_id = c.id
+        where p.status = 1
+        order by p.id desc
+    </select>
+
+</mapper>
