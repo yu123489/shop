@@ -19,7 +19,9 @@
        class="<%= "product".equals(activeMenu) ? "active" : "" %>"><%= isAdmin ? "商品管理" : "商品浏览" %></a>
 
     <a href="${pageContext.request.contextPath}/category"
-       class="<%= "category".equals(activeMenu) ? "active" : "" %>">分类管理</a>
+       class="<%= "category".equals(activeMenu) ? "active" : "" %>"><%= isAdmin ? "分类管理" : " " %></a>
+
+
     <% if (isAdmin) { %>
     <a href="${pageContext.request.contextPath}/statistics"
        class="<%= "statistics".equals(activeMenu) ? "active" : "" %>">统计看板</a>
