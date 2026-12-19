@@ -4,33 +4,64 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>修改商品</title>
+    <title>修改商品 - 鲸选好物</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
 </head>
 <body>
-<h2>修改商品</h2>
+<% request.setAttribute("activeMenu", "product"); %>
+<%@ include file="common/header.jsp" %>
+<div class="layout">
+    <%@ include file="common/sidebar.jsp" %>
+    <div class="content">
+        <h3>修改商品</h3>
 
-<c:if test="${not empty error}">
-    <p style="color:red">${error}</p>
-</c:if>
+        <c:if test="${not empty error}">
+            <p class="msg">${error}</p>
+        </c:if>
 
-<form action="${pageContext.request.contextPath}/product" method="post">
-    <input type="hidden" name="action" value="edit">
-    <input type="hidden" name="id" value="${product.id}">
+        <div class="card">
+            <h4>修改商品信息</h4>
+            <form action="${pageContext.request.contextPath}/product" method="post">
+                <input type="hidden" name="action" value="edit">
+                <input type="hidden" name="id" value="${product.id}">
 
-    分类ID：<input type="text" name="categoryId" value="${product.categoryId}" required><br>
-    商品名称：<input type="text" name="name" value="${product.name}" required><br>
-    价格：<input type="number" step="0.01" name="price" value="${product.price}" required><br>
-    库存：<input type="number" name="stock" value="${product.stock}" required><br>
-    图片地址：<input type="text" name="imageUrl" value="${product.imageUrl}"><br>
-    商品描述：<textarea name="description">${product.description}</textarea><br>
-    状态：
-    <select name="status">
-        <option value="1" ${product.status == 1 ? 'selected' : ''}>上架</option>
-        <option value="0" ${product.status == 0 ? 'selected' : ''}>下架</option>
-    </select><br>
+                <div class="form-row">
+                    <label>分类ID</label>
+                    <input type="text" name="categoryId" value="${product.categoryId}" required>
+                </div>
+                <div class="form-row">
+                    <label>商品名称</label>
+                    <input type="text" name="name" value="${product.name}" required>
+                </div>
+                <div class="form-row">
+                    <label>价格</label>
+                    <input type="number" step="0.01" name="price" value="${product.price}" required>
+                </div>
+                <div class="form-row">
+                    <label>库存</label>
+                    <input type="number" name="stock" value="${product.stock}" required>
+                </div>
+                <div class="form-row">
+                    <label>图片地址</label>
+                    <input type="text" name="imageUrl" value="${product.imageUrl}">
+                </div>
+                <div class="form-row">
+                    <label>商品描述</label>
+                    <textarea name="description">${product.description}</textarea>
+                </div>
+                <div class="form-row">
+                    <label>状态</label>
+                    <select name="status">
+                        <option value="1" ${product.status == 1 ? 'selected' : ''}>上架</option>
+                        <option value="0" ${product.status == 0 ? 'selected' : ''}>下架</option>
+                    </select>
+                </div>
 
-    <button type="submit">保存修改</button>
-    <a href="${pageContext.request.contextPath}/product?action=list">返回列表</a>
-</form>
+                <button type="submit" class="btn">保存修改</button>
+                <a class="btn btn-plain" href="${pageContext.request.contextPath}/product?action=list">返回列表</a>
+            </form>
+        </div>
+    </div>
+</div>
 </body>
 </html>
