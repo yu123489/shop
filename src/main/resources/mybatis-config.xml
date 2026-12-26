@@ -2,7 +2,7 @@
 <!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
-    <!-- 数据库连接信息统一放在 db.properties（该文件已被 .gitignore 忽略，不提交仓库） -->
+    <!-- 数据库连接信息统一放在 db.properties（该文件不提交仓库） -->
     <properties resource="db.properties"/>
 
     <settings>

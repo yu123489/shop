@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.shop.dao.ProductMapper">
-
+<!--商品的增删改查    商品全套：动态分页搜索、联表、上下架、删前校验-->
     <!-- 分页 + 分类筛选 + 关键词搜索 -->
     <select id="selectPage" resultType="com.shop.entity.Product">
         select p.id, p.category_id, p.name, p.price, p.stock,

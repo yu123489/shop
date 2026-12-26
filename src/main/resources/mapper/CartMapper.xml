@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.shop.dao.CartMapper">
-
+<!--购物车表的增删改查-->
     <select id="selectPageByUser" resultType="com.shop.entity.Cart">
         select c.id, c.user_id, c.product_id, c.quantity, c.create_time,
                p.name as productName,
